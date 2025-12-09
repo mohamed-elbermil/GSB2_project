@@ -53,5 +53,10 @@ namespace gsbMonolith.Forms
             this.Hide();
             new RegisterForm().Show();
         }
+
+        private void lblTitle_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }

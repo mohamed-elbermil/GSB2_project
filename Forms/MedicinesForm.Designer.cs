@@ -60,7 +60,7 @@ namespace gsbMonolith.Forms
             dgvMedicines.Name = "dgvMedicines";
             dgvMedicines.ReadOnly = true;
             dgvMedicines.RowTemplate.Height = 25;
-            dgvMedicines.Size = new Size(760, 283);
+            dgvMedicines.Size = new Size(760, 222);
             dgvMedicines.TabIndex = 1;
             // 
             // BtnRefresh
@@ -111,9 +111,9 @@ namespace gsbMonolith.Forms
             groupBoxAdd.Controls.Add(labelDescription);
             groupBoxAdd.Controls.Add(labelMolecule);
             groupBoxAdd.Controls.Add(BtnSave);
-            groupBoxAdd.Location = new Point(20, 385);
+            groupBoxAdd.Location = new Point(20, 321);
             groupBoxAdd.Name = "groupBoxAdd";
-            groupBoxAdd.Size = new Size(760, 204);
+            groupBoxAdd.Size = new Size(760, 268);
             groupBoxAdd.TabIndex = 5;
             groupBoxAdd.TabStop = false;
             groupBoxAdd.Text = "Ajouter un médicament";
@@ -121,28 +121,32 @@ namespace gsbMonolith.Forms
             // 
             // txtDosage
             // 
-            txtDosage.Location = new Point(120, 34);
+            txtDosage.BorderStyle = BorderStyle.FixedSingle;
+            txtDosage.Location = new Point(117, 88);
             txtDosage.Name = "txtDosage";
             txtDosage.Size = new Size(150, 25);
             txtDosage.TabIndex = 0;
             // 
             // txtName
             // 
-            txtName.Location = new Point(400, 34);
+            txtName.BorderStyle = BorderStyle.FixedSingle;
+            txtName.Location = new Point(117, 48);
             txtName.Name = "txtName";
             txtName.Size = new Size(150, 25);
             txtName.TabIndex = 1;
             // 
             // txtDescription
             // 
-            txtDescription.Location = new Point(120, 79);
+            txtDescription.BorderStyle = BorderStyle.FixedSingle;
+            txtDescription.Location = new Point(117, 170);
             txtDescription.Name = "txtDescription";
-            txtDescription.Size = new Size(430, 25);
+            txtDescription.Size = new Size(467, 25);
             txtDescription.TabIndex = 2;
             // 
             // txtMolecule
             // 
-            txtMolecule.Location = new Point(120, 125);
+            txtMolecule.BorderStyle = BorderStyle.FixedSingle;
+            txtMolecule.Location = new Point(117, 128);
             txtMolecule.Name = "txtMolecule";
             txtMolecule.Size = new Size(150, 25);
             txtMolecule.TabIndex = 3;
@@ -150,7 +154,7 @@ namespace gsbMonolith.Forms
             // labelDosage
             // 
             labelDosage.AutoSize = true;
-            labelDosage.Location = new Point(20, 37);
+            labelDosage.Location = new Point(17, 91);
             labelDosage.Name = "labelDosage";
             labelDosage.Size = new Size(60, 17);
             labelDosage.TabIndex = 4;
@@ -159,7 +163,7 @@ namespace gsbMonolith.Forms
             // labelName
             // 
             labelName.AutoSize = true;
-            labelName.Location = new Point(320, 37);
+            labelName.Location = new Point(17, 50);
             labelName.Name = "labelName";
             labelName.Size = new Size(44, 17);
             labelName.TabIndex = 5;
@@ -168,7 +172,7 @@ namespace gsbMonolith.Forms
             // labelDescription
             // 
             labelDescription.AutoSize = true;
-            labelDescription.Location = new Point(20, 83);
+            labelDescription.Location = new Point(17, 174);
             labelDescription.Name = "labelDescription";
             labelDescription.Size = new Size(81, 17);
             labelDescription.TabIndex = 6;
@@ -177,7 +181,7 @@ namespace gsbMonolith.Forms
             // labelMolecule
             // 
             labelMolecule.AutoSize = true;
-            labelMolecule.Location = new Point(20, 128);
+            labelMolecule.Location = new Point(17, 131);
             labelMolecule.Name = "labelMolecule";
             labelMolecule.Size = new Size(68, 17);
             labelMolecule.TabIndex = 7;
@@ -186,7 +190,7 @@ namespace gsbMonolith.Forms
             // BtnSave
             // 
             BtnSave.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
-            BtnSave.Location = new Point(630, 147);
+            BtnSave.Location = new Point(17, 218);
             BtnSave.Name = "BtnSave";
             BtnSave.Size = new Size(110, 34);
             BtnSave.TabIndex = 8;

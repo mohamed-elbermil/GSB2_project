@@ -33,10 +33,11 @@ namespace gsbMonolith.Forms
             // 
             // panelBackground
             // 
-            panelBackground.BackColor = Color.FromArgb(245, 247, 250);
+            panelBackground.BackColor = Color.White;
             panelBackground.Controls.Add(lblTitle);
             panelBackground.Controls.Add(groupLogin);
             panelBackground.Dock = DockStyle.Fill;
+            panelBackground.ForeColor = SystemColors.ActiveCaptionText;
             panelBackground.Location = new Point(0, 0);
             panelBackground.Name = "panelBackground";
             panelBackground.Size = new Size(500, 400);
@@ -44,20 +45,23 @@ namespace gsbMonolith.Forms
             // 
             // lblTitle
             // 
+            lblTitle.BackColor = Color.White;
             lblTitle.Dock = DockStyle.Top;
             lblTitle.Font = new Font("Segoe UI", 18F, FontStyle.Bold);
             lblTitle.ForeColor = Color.FromArgb(33, 37, 41);
             lblTitle.Location = new Point(0, 0);
             lblTitle.Name = "lblTitle";
-            lblTitle.Size = new Size(500, 80);
+            lblTitle.Size = new Size(500, 69);
             lblTitle.TabIndex = 0;
-            lblTitle.Text = "🔐 Connexion à GSB";
+            lblTitle.Text = "Connexion à GSB";
             lblTitle.TextAlign = ContentAlignment.MiddleCenter;
+            lblTitle.Click += lblTitle_Click;
             // 
             // groupLogin
             // 
             groupLogin.Anchor = AnchorStyles.None;
-            groupLogin.BackColor = Color.White;
+            groupLogin.BackColor = Color.Transparent;
+            groupLogin.BorderStyle = BorderStyle.FixedSingle;
             groupLogin.Controls.Add(lblEmail);
             groupLogin.Controls.Add(txtEmail);
             groupLogin.Controls.Add(lblPassword);
@@ -88,7 +92,7 @@ namespace gsbMonolith.Forms
             txtEmail.Font = new Font("Segoe UI", 10F);
             txtEmail.Location = new Point(20, 45);
             txtEmail.Name = "txtEmail";
-            txtEmail.PlaceholderText = "ex: jean.dupont@gsb.com";
+            txtEmail.PlaceholderText = "john-doe@outlook.com";
             txtEmail.Size = new Size(260, 25);
             txtEmail.TabIndex = 1;
             // 
@@ -116,7 +120,7 @@ namespace gsbMonolith.Forms
             // 
             // btnLogin
             // 
-            btnLogin.BackColor = Color.FromArgb(52, 152, 219);
+            btnLogin.BackColor = Color.FromArgb(15, 32, 39);
             btnLogin.Cursor = Cursors.Hand;
             btnLogin.FlatAppearance.BorderSize = 0;
             btnLogin.FlatStyle = FlatStyle.Flat;
@@ -137,12 +141,12 @@ namespace gsbMonolith.Forms
             btnRegister.FlatAppearance.BorderColor = Color.FromArgb(52, 152, 219);
             btnRegister.FlatStyle = FlatStyle.Flat;
             btnRegister.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
-            btnRegister.ForeColor = Color.FromArgb(52, 152, 219);
+            btnRegister.ForeColor = Color.FromArgb(15, 32, 39);
             btnRegister.Location = new Point(20, 190);
             btnRegister.Name = "btnRegister";
             btnRegister.Size = new Size(260, 30);
             btnRegister.TabIndex = 5;
-            btnRegister.Text = "📝 S’enregistrer";
+            btnRegister.Text = "S’enregistrer";
             btnRegister.UseVisualStyleBackColor = false;
             btnRegister.Click += btnRegister_Click;
             // 

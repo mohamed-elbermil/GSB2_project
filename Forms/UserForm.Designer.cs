@@ -45,7 +45,7 @@
             // 
             Firstname_label.AutoSize = true;
             Firstname_label.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
-            Firstname_label.Location = new Point(30, 30);
+            Firstname_label.Location = new Point(30, 34);
             Firstname_label.Name = "Firstname_label";
             Firstname_label.Size = new Size(130, 21);
             Firstname_label.TabIndex = 0;
@@ -54,27 +54,27 @@
             // Role_label
             // 
             Role_label.AutoSize = true;
-            Role_label.Location = new Point(32, 70);
+            Role_label.Location = new Point(32, 79);
             Role_label.Name = "Role_label";
-            Role_label.Size = new Size(30, 15);
+            Role_label.Size = new Size(34, 17);
             Role_label.TabIndex = 1;
             Role_label.Text = "Role";
             // 
             // Email_label
             // 
             Email_label.AutoSize = true;
-            Email_label.Location = new Point(32, 95);
+            Email_label.Location = new Point(32, 108);
             Email_label.Name = "Email_label";
-            Email_label.Size = new Size(36, 15);
+            Email_label.Size = new Size(39, 17);
             Email_label.TabIndex = 2;
             Email_label.Text = "Email";
             // 
             // BtnPatients
             // 
             BtnPatients.Font = new Font("Segoe UI", 10F);
-            BtnPatients.Location = new Point(50, 150);
+            BtnPatients.Location = new Point(214, 28);
             BtnPatients.Name = "BtnPatients";
-            BtnPatients.Size = new Size(200, 40);
+            BtnPatients.Size = new Size(149, 45);
             BtnPatients.TabIndex = 3;
             BtnPatients.Text = "👩‍⚕️ Gérer les patients";
             BtnPatients.UseVisualStyleBackColor = true;
@@ -83,9 +83,9 @@
             // BtnPrescriptions
             // 
             BtnPrescriptions.Font = new Font("Segoe UI", 10F);
-            BtnPrescriptions.Location = new Point(50, 210);
+            BtnPrescriptions.Location = new Point(369, 28);
             BtnPrescriptions.Name = "BtnPrescriptions";
-            BtnPrescriptions.Size = new Size(200, 40);
+            BtnPrescriptions.Size = new Size(179, 45);
             BtnPrescriptions.TabIndex = 4;
             BtnPrescriptions.Text = "💊 Gérer les prescriptions";
             BtnPrescriptions.UseVisualStyleBackColor = true;
@@ -94,9 +94,9 @@
             // BtnMedicines
             // 
             BtnMedicines.Font = new Font("Segoe UI", 10F);
-            BtnMedicines.Location = new Point(50, 270);
+            BtnMedicines.Location = new Point(554, 28);
             BtnMedicines.Name = "BtnMedicines";
-            BtnMedicines.Size = new Size(200, 40);
+            BtnMedicines.Size = new Size(192, 45);
             BtnMedicines.TabIndex = 5;
             BtnMedicines.Text = "\U0001f9ea Gérer les médicaments";
             BtnMedicines.UseVisualStyleBackColor = true;
@@ -104,11 +104,12 @@
             // 
             // Logout_button
             // 
-            Logout_button.BackColor = Color.LightCoral;
+            Logout_button.BackColor = Color.Crimson;
             Logout_button.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
-            Logout_button.Location = new Point(650, 30);
+            Logout_button.ForeColor = SystemColors.ControlLightLight;
+            Logout_button.Location = new Point(32, 151);
             Logout_button.Name = "Logout_button";
-            Logout_button.Size = new Size(120, 35);
+            Logout_button.Size = new Size(120, 40);
             Logout_button.TabIndex = 7;
             Logout_button.Text = "Déconnexion";
             Logout_button.UseVisualStyleBackColor = false;
@@ -118,17 +119,17 @@
             // 
             dgvUsers.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvUsers.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCells;
-            dgvUsers.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvUsers.Location = new Point(256, 71);
-            dgvUsers.Name = "dgvUsers";
-            dgvUsers.ReadOnly = true;
-            dgvUsers.Size = new Size(514, 239);
-            dgvUsers.TabIndex = 8;
-            dgvUsers.Visible = false;
-            dgvUsers.SelectionChanged += DgvUsers_SelectionChanged;
             dgvUsers.BackgroundColor = Color.White;
             dgvUsers.BorderStyle = BorderStyle.Fixed3D;
+            dgvUsers.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dgvUsers.Location = new Point(214, 79);
+            dgvUsers.Name = "dgvUsers";
+            dgvUsers.ReadOnly = true;
+            dgvUsers.Size = new Size(532, 271);
+            dgvUsers.TabIndex = 8;
+            dgvUsers.Visible = false;
             dgvUsers.DataBindingComplete += DgvUsers_DataBindingComplete;
+            dgvUsers.SelectionChanged += DgvUsers_SelectionChanged;
             // 
             // gbModifyUser
             // 
@@ -145,96 +146,96 @@
             gbModifyUser.Controls.Add(btnSaveUser);
             gbModifyUser.Controls.Add(btnNewUser);
             gbModifyUser.Controls.Add(btnDeleteUser);
-            gbModifyUser.Location = new Point(30, 326);
+            gbModifyUser.Location = new Point(30, 369);
             gbModifyUser.Name = "gbModifyUser";
-            gbModifyUser.Size = new Size(740, 204);
+            gbModifyUser.Size = new Size(740, 231);
             gbModifyUser.TabIndex = 9;
             gbModifyUser.TabStop = false;
             gbModifyUser.Text = "Modifier / Ajouter un utilisateur";
             // 
             // lblNom
             // 
-            lblNom.Location = new Point(30, 24);
+            lblNom.Location = new Point(30, 27);
             lblNom.Name = "lblNom";
-            lblNom.Size = new Size(100, 23);
+            lblNom.Size = new Size(100, 26);
             lblNom.TabIndex = 0;
             lblNom.Text = "Nom :";
             // 
             // lblPrenom
             // 
-            lblPrenom.Location = new Point(30, 64);
+            lblPrenom.Location = new Point(30, 73);
             lblPrenom.Name = "lblPrenom";
-            lblPrenom.Size = new Size(100, 23);
+            lblPrenom.Size = new Size(100, 26);
             lblPrenom.TabIndex = 1;
             lblPrenom.Text = "Prénom :";
             // 
             // lblEmail
             // 
-            lblEmail.Location = new Point(30, 104);
+            lblEmail.Location = new Point(361, 26);
             lblEmail.Name = "lblEmail";
-            lblEmail.Size = new Size(100, 23);
+            lblEmail.Size = new Size(100, 26);
             lblEmail.TabIndex = 2;
             lblEmail.Text = "Email :";
             // 
             // lblPassword
             // 
-            lblPassword.Location = new Point(370, 24);
+            lblPassword.Location = new Point(361, 73);
             lblPassword.Name = "lblPassword";
-            lblPassword.Size = new Size(100, 23);
+            lblPassword.Size = new Size(100, 26);
             lblPassword.TabIndex = 3;
             lblPassword.Text = "Mot de passe :";
             // 
             // lblRole
             // 
-            lblRole.Location = new Point(370, 64);
+            lblRole.Location = new Point(30, 126);
             lblRole.Name = "lblRole";
-            lblRole.Size = new Size(100, 23);
+            lblRole.Size = new Size(100, 26);
             lblRole.TabIndex = 4;
             lblRole.Text = "Administrateur :";
             // 
             // txtNom
             // 
-            txtNom.Location = new Point(136, 24);
+            txtNom.Location = new Point(136, 27);
             txtNom.Name = "txtNom";
-            txtNom.Size = new Size(184, 23);
+            txtNom.Size = new Size(184, 25);
             txtNom.TabIndex = 5;
             // 
             // txtPrenom
             // 
-            txtPrenom.Location = new Point(136, 64);
+            txtPrenom.Location = new Point(136, 73);
             txtPrenom.Name = "txtPrenom";
-            txtPrenom.Size = new Size(184, 23);
+            txtPrenom.Size = new Size(184, 25);
             txtPrenom.TabIndex = 6;
             // 
             // txtEmail
             // 
-            txtEmail.Location = new Point(136, 104);
+            txtEmail.Location = new Point(480, 24);
             txtEmail.Name = "txtEmail";
-            txtEmail.Size = new Size(184, 23);
+            txtEmail.Size = new Size(200, 25);
             txtEmail.TabIndex = 7;
             // 
             // txtPassword
             // 
-            txtPassword.Location = new Point(480, 24);
+            txtPassword.Location = new Point(480, 70);
             txtPassword.Name = "txtPassword";
             txtPassword.PasswordChar = '*';
-            txtPassword.Size = new Size(200, 23);
+            txtPassword.Size = new Size(200, 25);
             txtPassword.TabIndex = 8;
             // 
             // chkRole
             // 
-            chkRole.Location = new Point(480, 64);
+            chkRole.Location = new Point(136, 126);
             chkRole.Name = "chkRole";
-            chkRole.Size = new Size(104, 24);
+            chkRole.Size = new Size(104, 27);
             chkRole.TabIndex = 9;
             // 
             // btnSaveUser
             // 
-            btnSaveUser.BackColor = Color.LightGreen;
+            btnSaveUser.BackColor = Color.CornflowerBlue;
             btnSaveUser.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
-            btnSaveUser.Location = new Point(370, 140);
+            btnSaveUser.Location = new Point(195, 168);
             btnSaveUser.Name = "btnSaveUser";
-            btnSaveUser.Size = new Size(150, 35);
+            btnSaveUser.Size = new Size(150, 40);
             btnSaveUser.TabIndex = 10;
             btnSaveUser.Text = "💾 Enregistrer";
             btnSaveUser.UseVisualStyleBackColor = false;
@@ -242,11 +243,11 @@
             // 
             // btnNewUser
             // 
-            btnNewUser.BackColor = Color.LightBlue;
+            btnNewUser.BackColor = Color.ForestGreen;
             btnNewUser.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
-            btnNewUser.Location = new Point(540, 140);
+            btnNewUser.Location = new Point(361, 168);
             btnNewUser.Name = "btnNewUser";
-            btnNewUser.Size = new Size(140, 35);
+            btnNewUser.Size = new Size(140, 40);
             btnNewUser.TabIndex = 11;
             btnNewUser.Text = "➕ Nouveau";
             btnNewUser.UseVisualStyleBackColor = false;
@@ -256,9 +257,10 @@
             // 
             btnDeleteUser.BackColor = Color.LightCoral;
             btnDeleteUser.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
-            btnDeleteUser.Location = new Point(200, 140);
+            btnDeleteUser.ForeColor = SystemColors.Control;
+            btnDeleteUser.Location = new Point(30, 168);
             btnDeleteUser.Name = "btnDeleteUser";
-            btnDeleteUser.Size = new Size(150, 35);
+            btnDeleteUser.Size = new Size(150, 40);
             btnDeleteUser.TabIndex = 12;
             btnDeleteUser.Text = "🗑️ Supprimer";
             btnDeleteUser.UseVisualStyleBackColor = false;
@@ -266,10 +268,10 @@
             // 
             // UserForm
             // 
-            AutoScaleDimensions = new SizeF(7F, 15F);
+            AutoScaleDimensions = new SizeF(7F, 17F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.WhiteSmoke;
-            ClientSize = new Size(800, 542);
+            ClientSize = new Size(800, 614);
             Controls.Add(gbModifyUser);
             Controls.Add(dgvUsers);
             Controls.Add(Logout_button);
@@ -279,7 +281,7 @@
             Controls.Add(Email_label);
             Controls.Add(Role_label);
             Controls.Add(Firstname_label);
-            MinimumSize = new Size(816, 581);
+            MinimumSize = new Size(816, 653);
             Name = "UserForm";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "Espace utilisateur GSB";

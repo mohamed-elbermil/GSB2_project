@@ -37,13 +37,13 @@ namespace gsbMonolith.Forms
             // 
             // panelBackground
             // 
-            panelBackground.BackColor = Color.FromArgb(245, 247, 250);
+            panelBackground.BackColor = Color.White;
             panelBackground.Controls.Add(lblTitle);
             panelBackground.Controls.Add(panelRegister);
             panelBackground.Dock = DockStyle.Fill;
             panelBackground.Location = new Point(0, 0);
             panelBackground.Name = "panelBackground";
-            panelBackground.Size = new Size(520, 480);
+            panelBackground.Size = new Size(520, 544);
             panelBackground.TabIndex = 0;
             // 
             // lblTitle
@@ -53,15 +53,16 @@ namespace gsbMonolith.Forms
             lblTitle.ForeColor = Color.FromArgb(33, 37, 41);
             lblTitle.Location = new Point(0, 0);
             lblTitle.Name = "lblTitle";
-            lblTitle.Size = new Size(520, 80);
+            lblTitle.Size = new Size(520, 91);
             lblTitle.TabIndex = 0;
-            lblTitle.Text = "📝 Créer un compte GSB";
+            lblTitle.Text = "Créer un compte";
             lblTitle.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // panelRegister
             // 
             panelRegister.Anchor = AnchorStyles.None;
             panelRegister.BackColor = Color.White;
+            panelRegister.BorderStyle = BorderStyle.FixedSingle;
             panelRegister.Controls.Add(lblName);
             panelRegister.Controls.Add(txtName);
             panelRegister.Controls.Add(lblFirstname);
@@ -72,11 +73,11 @@ namespace gsbMonolith.Forms
             panelRegister.Controls.Add(txtPassword);
             panelRegister.Controls.Add(btnRegister);
             panelRegister.Controls.Add(btnBackToLogin);
-            panelRegister.Location = new Point(100, 110);
-            panelRegister.MinimumSize = new Size(320, 320);
+            panelRegister.Location = new Point(100, 96);
+            panelRegister.MinimumSize = new Size(320, 363);
             panelRegister.Name = "panelRegister";
-            panelRegister.Padding = new Padding(20);
-            panelRegister.Size = new Size(320, 320);
+            panelRegister.Padding = new Padding(20, 23, 20, 23);
+            panelRegister.Size = new Size(320, 392);
             panelRegister.TabIndex = 1;
             // 
             // lblName
@@ -84,19 +85,19 @@ namespace gsbMonolith.Forms
             lblName.AutoSize = true;
             lblName.Font = new Font("Segoe UI", 10F);
             lblName.ForeColor = Color.Gray;
-            lblName.Location = new Point(20, 20);
+            lblName.Location = new Point(20, 23);
             lblName.Name = "lblName";
-            lblName.Size = new Size(42, 19);
+            lblName.Size = new Size(114, 19);
             lblName.TabIndex = 0;
-            lblName.Text = "Nom";
+            lblName.Text = "Nom d'utilisateur";
             // 
             // txtName
             // 
             txtName.BorderStyle = BorderStyle.FixedSingle;
             txtName.Font = new Font("Segoe UI", 10F);
-            txtName.Location = new Point(20, 40);
+            txtName.Location = new Point(20, 45);
             txtName.Name = "txtName";
-            txtName.PlaceholderText = "Dupont";
+            txtName.PlaceholderText = "Doe";
             txtName.Size = new Size(260, 25);
             txtName.TabIndex = 1;
             // 
@@ -105,7 +106,7 @@ namespace gsbMonolith.Forms
             lblFirstname.AutoSize = true;
             lblFirstname.Font = new Font("Segoe UI", 10F);
             lblFirstname.ForeColor = Color.Gray;
-            lblFirstname.Location = new Point(20, 75);
+            lblFirstname.Location = new Point(20, 85);
             lblFirstname.Name = "lblFirstname";
             lblFirstname.Size = new Size(57, 19);
             lblFirstname.TabIndex = 2;
@@ -115,9 +116,9 @@ namespace gsbMonolith.Forms
             // 
             txtFirstname.BorderStyle = BorderStyle.FixedSingle;
             txtFirstname.Font = new Font("Segoe UI", 10F);
-            txtFirstname.Location = new Point(20, 95);
+            txtFirstname.Location = new Point(20, 108);
             txtFirstname.Name = "txtFirstname";
-            txtFirstname.PlaceholderText = "Jean";
+            txtFirstname.PlaceholderText = "John";
             txtFirstname.Size = new Size(260, 25);
             txtFirstname.TabIndex = 3;
             // 
@@ -126,7 +127,7 @@ namespace gsbMonolith.Forms
             lblEmail.AutoSize = true;
             lblEmail.Font = new Font("Segoe UI", 10F);
             lblEmail.ForeColor = Color.Gray;
-            lblEmail.Location = new Point(20, 130);
+            lblEmail.Location = new Point(20, 147);
             lblEmail.Name = "lblEmail";
             lblEmail.Size = new Size(99, 19);
             lblEmail.TabIndex = 4;
@@ -136,9 +137,9 @@ namespace gsbMonolith.Forms
             // 
             txtEmail.BorderStyle = BorderStyle.FixedSingle;
             txtEmail.Font = new Font("Segoe UI", 10F);
-            txtEmail.Location = new Point(20, 150);
+            txtEmail.Location = new Point(20, 170);
             txtEmail.Name = "txtEmail";
-            txtEmail.PlaceholderText = "ex: jean.dupont@gsb.com";
+            txtEmail.PlaceholderText = "john-doe@outlook.com";
             txtEmail.Size = new Size(260, 25);
             txtEmail.TabIndex = 5;
             // 
@@ -147,7 +148,7 @@ namespace gsbMonolith.Forms
             lblPassword.AutoSize = true;
             lblPassword.Font = new Font("Segoe UI", 10F);
             lblPassword.ForeColor = Color.Gray;
-            lblPassword.Location = new Point(20, 190);
+            lblPassword.Location = new Point(20, 215);
             lblPassword.Name = "lblPassword";
             lblPassword.Size = new Size(92, 19);
             lblPassword.TabIndex = 6;
@@ -157,7 +158,7 @@ namespace gsbMonolith.Forms
             // 
             txtPassword.BorderStyle = BorderStyle.FixedSingle;
             txtPassword.Font = new Font("Segoe UI", 10F);
-            txtPassword.Location = new Point(20, 210);
+            txtPassword.Location = new Point(20, 238);
             txtPassword.Name = "txtPassword";
             txtPassword.PasswordChar = '•';
             txtPassword.PlaceholderText = "••••••••";
@@ -166,15 +167,15 @@ namespace gsbMonolith.Forms
             // 
             // btnRegister
             // 
-            btnRegister.BackColor = Color.FromArgb(52, 152, 219);
+            btnRegister.BackColor = Color.FromArgb(15, 32, 39);
             btnRegister.Cursor = Cursors.Hand;
             btnRegister.FlatAppearance.BorderSize = 0;
             btnRegister.FlatStyle = FlatStyle.Flat;
             btnRegister.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
             btnRegister.ForeColor = Color.White;
-            btnRegister.Location = new Point(20, 250);
+            btnRegister.Location = new Point(20, 283);
             btnRegister.Name = "btnRegister";
-            btnRegister.Size = new Size(260, 35);
+            btnRegister.Size = new Size(260, 40);
             btnRegister.TabIndex = 8;
             btnRegister.Text = "Créer un compte";
             btnRegister.UseVisualStyleBackColor = false;
@@ -186,11 +187,11 @@ namespace gsbMonolith.Forms
             btnBackToLogin.Cursor = Cursors.Hand;
             btnBackToLogin.FlatAppearance.BorderSize = 0;
             btnBackToLogin.FlatStyle = FlatStyle.Flat;
-            btnBackToLogin.Font = new Font("Segoe UI", 9F, FontStyle.Regular);
+            btnBackToLogin.Font = new Font("Segoe UI", 9F);
             btnBackToLogin.ForeColor = Color.FromArgb(52, 73, 94);
-            btnBackToLogin.Location = new Point(20, 290);
+            btnBackToLogin.Location = new Point(20, 329);
             btnBackToLogin.Name = "btnBackToLogin";
-            btnBackToLogin.Size = new Size(260, 25);
+            btnBackToLogin.Size = new Size(260, 28);
             btnBackToLogin.TabIndex = 9;
             btnBackToLogin.Text = "← Retour à la connexion";
             btnBackToLogin.UseVisualStyleBackColor = false;
@@ -198,13 +199,14 @@ namespace gsbMonolith.Forms
             // 
             // RegisterForm
             // 
-            AutoScaleDimensions = new SizeF(7F, 15F);
+            AutoScaleDimensions = new SizeF(7F, 17F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.WhiteSmoke;
-            ClientSize = new Size(520, 480);
+            ClientSize = new Size(520, 544);
             Controls.Add(panelBackground);
             FormBorderStyle = FormBorderStyle.FixedSingle;
             MaximizeBox = false;
+            Name = "RegisterForm";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "GSB Monolith — Inscription";
             panelBackground.ResumeLayout(false);
