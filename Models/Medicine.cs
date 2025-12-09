@@ -1,6 +1,4 @@
-﻿using System;
-
-namespace gsbMonolith.Models
+﻿namespace gsbMonolith.Models
 {
     /// <summary>
     /// Represents a medicine stored in the system, including its dosage, description,

@@ -1,6 +1,4 @@
 ﻿using gsbMonolith.DAO;
-using System;
-using System.Windows.Forms;
 
 namespace gsbMonolith.Forms
 {

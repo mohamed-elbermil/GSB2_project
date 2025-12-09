@@ -1,6 +1,4 @@
-﻿using System;
-
-namespace gsbMonolith.Models
+﻿namespace gsbMonolith.Models
 {
     /// <summary>
     /// Represents a user of the system, typically a doctor or administrator.

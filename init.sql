@@ -20,7 +20,7 @@ SET time_zone = "+00:00";
 --
 -- Base de données : `gsbMonolith`
 --
-CREATE DATABASE IF NOT EXISTS `gsbMonolith` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
+CREATE DATABASE IF NOT EXISTS `gsbMonolith` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
 USE `gsbMonolith`;
 
 -- --------------------------------------------------------
@@ -33,7 +33,7 @@ CREATE TABLE `Appartient` (
   `id_prescription` int DEFAULT NULL,
   `id_medicine` int DEFAULT NULL,
   `quantity` int DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Déchargement des données de la table `Appartient`
@@ -77,7 +77,7 @@ CREATE TABLE `Medicine` (
   `name` varchar(100) DEFAULT NULL,
   `description` text,
   `molecule` varchar(100) DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Déchargement des données de la table `Medicine`
@@ -108,7 +108,7 @@ CREATE TABLE `Patients` (
   `age` int DEFAULT NULL,
   `firstname` varchar(50) DEFAULT NULL,
   `gender` varchar(10) DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Déchargement des données de la table `Patients`
@@ -149,7 +149,7 @@ CREATE TABLE `Prescription` (
   `id_user` int DEFAULT NULL,
   `id_patient` int DEFAULT NULL,
   `validity` date DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Déchargement des données de la table `Prescription`
@@ -191,7 +191,7 @@ CREATE TABLE `Users` (
   `name` varchar(50) DEFAULT NULL,
   `email` varchar(100) DEFAULT NULL,
   `password` varchar(100) DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Déchargement des données de la table `Users`

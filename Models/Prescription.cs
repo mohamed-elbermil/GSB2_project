@@ -1,6 +1,4 @@
-﻿using System;
-
-namespace gsbMonolith.Models
+﻿namespace gsbMonolith.Models
 {
     /// <summary>
     /// Represents a medical prescription created by a user (doctor) for a specific patient.

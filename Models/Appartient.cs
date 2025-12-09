@@ -1,6 +1,4 @@
-﻿using System;
-
-namespace gsbMonolith.Models
+﻿namespace gsbMonolith.Models
 {
     /// <summary>
     /// Represents the relationship between a prescription and a medicine,

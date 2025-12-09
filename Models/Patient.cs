@@ -1,6 +1,4 @@
-﻿using System;
-
-namespace gsbMonolith.Models
+﻿namespace gsbMonolith.Models
 {
     /// <summary>
     /// Represents a patient in the system, including personal information

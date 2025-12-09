@@ -1,7 +1,5 @@
-using gsbMonolith.DAO;
-using gsbMonolith.Forms;
-using System.Diagnostics;
 using System.Runtime.InteropServices;
+using gsbMonolith.DAO;
 
 namespace gsbMonolith
 {
@@ -15,7 +13,7 @@ namespace gsbMonolith
         [STAThread]
         static void Main()
         {
- https://aka.ms/applicationconfiguration.
+        https://aka.ms/applicationconfiguration.
 
             ApplicationConfiguration.Initialize();
 #if DEBUG
