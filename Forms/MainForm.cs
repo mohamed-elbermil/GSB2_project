@@ -1,4 +1,4 @@
-﻿using gsbMonolith.DAO;
+using gsbMonolith.DAO;
 
 namespace gsbMonolith.Forms
 {

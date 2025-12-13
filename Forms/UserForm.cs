@@ -1,4 +1,4 @@
-﻿using gsbMonolith.DAO;
+using gsbMonolith.DAO;
 using gsbMonolith.Models;
 
 namespace gsbMonolith.Forms
@@ -232,5 +232,7 @@ namespace gsbMonolith.Forms
             }
             dgvUsers.Height = totalHeight + 2;
         }
+
+        
     }
 }

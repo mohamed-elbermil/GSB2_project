@@ -1,4 +1,4 @@
-﻿using System.Drawing;
+using System.Drawing;
 using System.Windows.Forms;
 
 namespace gsbMonolith.Forms
@@ -43,11 +43,11 @@ namespace gsbMonolith.Forms
             lblValidity = new Label();
             cmbPatients = new ComboBox();
             lblPatient = new Label();
-            dataGridViewTextBoxColumn1 = new DataGridViewTextBoxColumn();
-            dataGridViewTextBoxColumn2 = new DataGridViewTextBoxColumn();
-            dataGridViewTextBoxColumn3 = new DataGridViewTextBoxColumn();
-            dataGridViewTextBoxColumn4 = new DataGridViewTextBoxColumn();
-            dataGridViewTextBoxColumn5 = new DataGridViewTextBoxColumn();
+            colMedicineName = new DataGridViewTextBoxColumn();
+            colDosage = new DataGridViewTextBoxColumn();
+            colDuration = new DataGridViewTextBoxColumn();
+            colMedicineId = new DataGridViewTextBoxColumn();
+            colQuantity = new DataGridViewTextBoxColumn();
             toolStrip.SuspendLayout();
             mainPanel.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dgvPrescriptions).BeginInit();
@@ -256,7 +256,7 @@ namespace gsbMonolith.Forms
             dgvMedicines.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             dgvMedicines.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvMedicines.BackgroundColor = Color.White;
-            dgvMedicines.Columns.AddRange(new DataGridViewColumn[] { dataGridViewTextBoxColumn1, dataGridViewTextBoxColumn2, dataGridViewTextBoxColumn3, dataGridViewTextBoxColumn4, dataGridViewTextBoxColumn5 });
+            dgvMedicines.Columns.AddRange(new DataGridViewColumn[] { colMedicineName, colDosage, colDuration, colMedicineId, colQuantity });
             dgvMedicines.Location = new Point(10, 245);
             dgvMedicines.MultiSelect = false;
             dgvMedicines.Name = "dgvMedicines";
@@ -334,30 +334,36 @@ namespace gsbMonolith.Forms
             lblPatient.TabIndex = 8;
             lblPatient.Text = "Patient :";
             // 
-            // dataGridViewTextBoxColumn1
+            // colMedicineName
             // 
-            dataGridViewTextBoxColumn1.Name = "dataGridViewTextBoxColumn1";
-            dataGridViewTextBoxColumn1.ReadOnly = true;
+            colMedicineName.Name = "colMedicineName";
+            colMedicineName.HeaderText = "Médicament";
+            colMedicineName.ReadOnly = true;
             // 
-            // dataGridViewTextBoxColumn2
+            // colDosage
             // 
-            dataGridViewTextBoxColumn2.Name = "dataGridViewTextBoxColumn2";
-            dataGridViewTextBoxColumn2.ReadOnly = true;
+            colDosage.Name = "colDosage";
+            colDosage.HeaderText = "Dosage";
+            colDosage.ReadOnly = true;
             // 
-            // dataGridViewTextBoxColumn3
+            // colDuration
             // 
-            dataGridViewTextBoxColumn3.Name = "dataGridViewTextBoxColumn3";
-            dataGridViewTextBoxColumn3.ReadOnly = true;
+            colDuration.Name = "colDuration";
+            colDuration.HeaderText = "Durée";
+            colDuration.ReadOnly = true;
             // 
-            // dataGridViewTextBoxColumn4
+            // colMedicineId
             // 
-            dataGridViewTextBoxColumn4.Name = "dataGridViewTextBoxColumn4";
-            dataGridViewTextBoxColumn4.ReadOnly = true;
+            colMedicineId.Name = "colMedicineId";
+            colMedicineId.HeaderText = "Id";
+            colMedicineId.ReadOnly = true;
+            colMedicineId.Visible = false;
             // 
-            // dataGridViewTextBoxColumn5
+            // colQuantity
             // 
-            dataGridViewTextBoxColumn5.Name = "dataGridViewTextBoxColumn5";
-            dataGridViewTextBoxColumn5.ReadOnly = true;
+            colQuantity.Name = "colQuantity";
+            colQuantity.HeaderText = "Quantité";
+            colQuantity.ReadOnly = true;
             // 
             // PrescriptionsForm
             // 
@@ -411,10 +417,10 @@ namespace gsbMonolith.Forms
         private Button btnEditMedicine;
         private Button btnRemoveMedicine;
         private Label lblStatusMessage;
-        private DataGridViewTextBoxColumn dataGridViewTextBoxColumn1;
-        private DataGridViewTextBoxColumn dataGridViewTextBoxColumn2;
-        private DataGridViewTextBoxColumn dataGridViewTextBoxColumn3;
-        private DataGridViewTextBoxColumn dataGridViewTextBoxColumn4;
-        private DataGridViewTextBoxColumn dataGridViewTextBoxColumn5;
+        private DataGridViewTextBoxColumn colMedicineName;
+        private DataGridViewTextBoxColumn colDosage;
+        private DataGridViewTextBoxColumn colDuration;
+        private DataGridViewTextBoxColumn colMedicineId;
+        private DataGridViewTextBoxColumn colQuantity;
     }
 }
