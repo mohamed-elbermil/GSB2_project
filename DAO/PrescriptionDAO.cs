@@ -110,7 +110,8 @@ namespace gsbMonolith.DAO
                         p.id_prescription, p.validity,
                         u.firstname AS doctor_firstname, u.name AS doctor_name,
                         pa.firstname AS patient_firstname, pa.name AS patient_name, pa.age AS patient_age,
-                        GROUP_CONCAT(CONCAT(m.name, ' (', a.quantity, ')') SEPARATOR ', ') AS medicines
+                        GROUP_CONCAT(CONCAT(m.name, ' (', a.quantity, ')') SEPARATOR ', ') AS medicines,
+                        COUNT(a.id_medicine) AS medicine_count
                     FROM Prescription p
                     INNER JOIN Users u ON p.id_user = u.id_user
                     INNER JOIN Patients pa ON p.id_patient = pa.id_patient
@@ -123,12 +124,19 @@ namespace gsbMonolith.DAO
                 using var reader = cmd.ExecuteReader();
                 while (reader.Read())
                 {
+                    var validityDate = reader.GetDateTime("validity");
+                    var medicineCount = reader.GetInt32("medicine_count");
+                    var isExpired = validityDate < DateTime.Now;
+
                     prescriptions.Add(new
                     {
                         Id = reader.GetInt32("id_prescription"),
-                        Validité = reader.GetDateTime("validity").ToString("yyyy-MM-dd"),
-                        Docteur = $"{reader["doctor_firstname"]} {reader["doctor_name"]}",
-                        Patient = $"{reader["patient_firstname"]} {reader["patient_name"]} ({reader["patient_age"]} years)",
+                        Patient = $"{reader["patient_firstname"]} {reader["patient_name"]}",
+                        DateCréation = validityDate.ToString("yyyy-MM-dd"),
+                        DateValidité = validityDate.ToString("yyyy-MM-dd"),
+                        NombreMédicaments = medicineCount,
+                        Statut = isExpired ? "Expirée" : "Active",
+                        IsExpired = isExpired,
                         Médicaments = reader["medicines"] != DBNull.Value ? reader["medicines"].ToString() : "None"
                     });
                 }
