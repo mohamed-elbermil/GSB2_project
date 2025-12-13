@@ -27,7 +27,14 @@ namespace gsbMonolith.Forms
         private void login_Click(object sender, EventArgs e)
         {
             var UserDao = new UserDAO();
-            var connectedUser = UserDao.Login(txtEmail.Text, txtPassword.Text);
+            var email = txtEmail.Text.Trim().ToLowerInvariant();
+            var password = txtPassword.Text.Trim();
+            if (string.IsNullOrWhiteSpace(email) || string.IsNullOrWhiteSpace(password))
+            {
+                MessageBox.Show("Veuillez renseigner l'email et le mot de passe.");
+                return;
+            }
+            var connectedUser = UserDao.Login(email, password);
 
             if (connectedUser != null)
             {

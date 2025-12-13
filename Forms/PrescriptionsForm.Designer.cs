@@ -36,6 +36,11 @@ namespace gsbMonolith.Forms
             btnEditMedicine = new Button();
             btnRemoveMedicine = new Button();
             dgvMedicines = new DataGridView();
+            colMedicineName = new DataGridViewTextBoxColumn();
+            colDosage = new DataGridViewTextBoxColumn();
+            colDuration = new DataGridViewTextBoxColumn();
+            colMedicineId = new DataGridViewTextBoxColumn();
+            colQuantity = new DataGridViewTextBoxColumn();
             lblMedicines = new Label();
             txtComment = new TextBox();
             lblComment = new Label();
@@ -43,11 +48,6 @@ namespace gsbMonolith.Forms
             lblValidity = new Label();
             cmbPatients = new ComboBox();
             lblPatient = new Label();
-            colMedicineName = new DataGridViewTextBoxColumn();
-            colDosage = new DataGridViewTextBoxColumn();
-            colDuration = new DataGridViewTextBoxColumn();
-            colMedicineId = new DataGridViewTextBoxColumn();
-            colQuantity = new DataGridViewTextBoxColumn();
             toolStrip.SuspendLayout();
             mainPanel.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dgvPrescriptions).BeginInit();
@@ -128,7 +128,7 @@ namespace gsbMonolith.Forms
             dgvPrescriptions.ReadOnly = true;
             dgvPrescriptions.RowHeadersVisible = false;
             dgvPrescriptions.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgvPrescriptions.Size = new Size(860, 725);
+            dgvPrescriptions.Size = new Size(824, 725);
             dgvPrescriptions.TabIndex = 0;
             dgvPrescriptions.CellClick += DgvPrescriptions_CellClick;
             dgvPrescriptions.CellDoubleClick += DgvPrescriptions_CellDoubleClick;
@@ -213,9 +213,9 @@ namespace gsbMonolith.Forms
             medicinesButtonsPanel.Controls.Add(btnAddMedicine);
             medicinesButtonsPanel.Controls.Add(btnEditMedicine);
             medicinesButtonsPanel.Controls.Add(btnRemoveMedicine);
-            medicinesButtonsPanel.Location = new Point(0, 555);
+            medicinesButtonsPanel.Location = new Point(10, 582);
             medicinesButtonsPanel.Name = "medicinesButtonsPanel";
-            medicinesButtonsPanel.Size = new Size(360, 40);
+            medicinesButtonsPanel.Size = new Size(350, 40);
             medicinesButtonsPanel.TabIndex = 0;
             // 
             // btnAddMedicine
@@ -257,15 +257,46 @@ namespace gsbMonolith.Forms
             dgvMedicines.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvMedicines.BackgroundColor = Color.White;
             dgvMedicines.Columns.AddRange(new DataGridViewColumn[] { colMedicineName, colDosage, colDuration, colMedicineId, colQuantity });
-            dgvMedicines.Location = new Point(10, 245);
+            dgvMedicines.Location = new Point(10, 260);
             dgvMedicines.MultiSelect = false;
             dgvMedicines.Name = "dgvMedicines";
             dgvMedicines.ReadOnly = true;
             dgvMedicines.RowHeadersVisible = false;
             dgvMedicines.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgvMedicines.Size = new Size(510, 735);
+            dgvMedicines.Size = new Size(350, 362);
             dgvMedicines.TabIndex = 1;
             dgvMedicines.SelectionChanged += DgvMedicines_SelectionChanged;
+            // 
+            // colMedicineName
+            // 
+            colMedicineName.HeaderText = "Médicament";
+            colMedicineName.Name = "colMedicineName";
+            colMedicineName.ReadOnly = true;
+            // 
+            // colDosage
+            // 
+            colDosage.HeaderText = "Dosage";
+            colDosage.Name = "colDosage";
+            colDosage.ReadOnly = true;
+            // 
+            // colDuration
+            // 
+            colDuration.HeaderText = "Durée";
+            colDuration.Name = "colDuration";
+            colDuration.ReadOnly = true;
+            // 
+            // colMedicineId
+            // 
+            colMedicineId.HeaderText = "Id";
+            colMedicineId.Name = "colMedicineId";
+            colMedicineId.ReadOnly = true;
+            colMedicineId.Visible = false;
+            // 
+            // colQuantity
+            // 
+            colQuantity.HeaderText = "Quantité";
+            colQuantity.Name = "colQuantity";
+            colQuantity.ReadOnly = true;
             // 
             // lblMedicines
             // 
@@ -333,37 +364,6 @@ namespace gsbMonolith.Forms
             lblPatient.Size = new Size(50, 15);
             lblPatient.TabIndex = 8;
             lblPatient.Text = "Patient :";
-            // 
-            // colMedicineName
-            // 
-            colMedicineName.Name = "colMedicineName";
-            colMedicineName.HeaderText = "Médicament";
-            colMedicineName.ReadOnly = true;
-            // 
-            // colDosage
-            // 
-            colDosage.Name = "colDosage";
-            colDosage.HeaderText = "Dosage";
-            colDosage.ReadOnly = true;
-            // 
-            // colDuration
-            // 
-            colDuration.Name = "colDuration";
-            colDuration.HeaderText = "Durée";
-            colDuration.ReadOnly = true;
-            // 
-            // colMedicineId
-            // 
-            colMedicineId.Name = "colMedicineId";
-            colMedicineId.HeaderText = "Id";
-            colMedicineId.ReadOnly = true;
-            colMedicineId.Visible = false;
-            // 
-            // colQuantity
-            // 
-            colQuantity.Name = "colQuantity";
-            colQuantity.HeaderText = "Quantité";
-            colQuantity.ReadOnly = true;
             // 
             // PrescriptionsForm
             // 

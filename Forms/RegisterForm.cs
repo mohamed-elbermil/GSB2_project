@@ -15,7 +15,7 @@ namespace gsbMonolith.Forms
         {
             string name = txtName.Text.Trim();
             string firstname = txtFirstname.Text.Trim();
-            string email = txtEmail.Text.Trim();
+            string email = txtEmail.Text.Trim().ToLowerInvariant();
             string password = txtPassword.Text.Trim();
 
             if (string.IsNullOrWhiteSpace(name) ||

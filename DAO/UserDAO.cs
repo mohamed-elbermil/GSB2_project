@@ -1,4 +1,4 @@
-﻿using gsbMonolith.Models;
+using gsbMonolith.Models;
 using MySql.Data.MySqlClient;
 
 namespace gsbMonolith.DAO
@@ -27,7 +27,7 @@ namespace gsbMonolith.DAO
                     MySqlCommand myCommand = new MySqlCommand
                     {
                         Connection = connection,
-                        CommandText = @"SELECT * FROM Users WHERE email = @email AND password = SHA2(@password, 256);"
+                        CommandText = @"SELECT * FROM Users WHERE LOWER(email) = LOWER(@email) AND password = SHA2(@password, 256);"
                     };
                     myCommand.Parameters.AddWithValue("@email", email);
                     myCommand.Parameters.AddWithValue("@password", password);
@@ -41,6 +41,20 @@ namespace gsbMonolith.DAO
                         bool role = myReader.GetBoolean("role");
                         connection.Close();
                         return new User(id, name, firstname, role, email);
+                    }
+
+                    myReader.Close();
+
+                    using var checkEmailCmd = new MySqlCommand(@"SELECT COUNT(1) FROM Users WHERE LOWER(email) = LOWER(@email);", connection);
+                    checkEmailCmd.Parameters.AddWithValue("@email", email);
+                    int emailExists = Convert.ToInt32(checkEmailCmd.ExecuteScalar());
+                    if (emailExists == 0)
+                    {
+                        MessageBox.Show("Adresse e-mail inconnue.", "Connexion", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    }
+                    else
+                    {
+                        MessageBox.Show("Mot de passe incorrect.", "Connexion", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     }
 
                     connection.Close();
