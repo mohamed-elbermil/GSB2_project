@@ -233,6 +233,14 @@ namespace gsbMonolith.Forms
             dgvUsers.Height = totalHeight + 2;
         }
 
-        
+        private void txtEmail_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void txtPrenom_TextChanged(object sender, EventArgs e)
+        {
+
+        }
     }
 }

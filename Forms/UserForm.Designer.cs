@@ -177,7 +177,7 @@ namespace gsbMonolith.Forms
             // 
             // lblEmail
             // 
-            lblEmail.Location = new Point(361, 26);
+            lblEmail.Location = new Point(21, 273);
             lblEmail.Name = "lblEmail";
             lblEmail.Size = new Size(100, 26);
             lblEmail.TabIndex = 2;
@@ -185,7 +185,7 @@ namespace gsbMonolith.Forms
             // 
             // lblPassword
             // 
-            lblPassword.Location = new Point(361, 73);
+            lblPassword.Location = new Point(21, 319);
             lblPassword.Name = "lblPassword";
             lblPassword.Size = new Size(100, 26);
             lblPassword.TabIndex = 3;
@@ -193,7 +193,7 @@ namespace gsbMonolith.Forms
             // 
             // lblRole
             // 
-            lblRole.Location = new Point(21, 279);
+            lblRole.Location = new Point(21, 365);
             lblRole.Name = "lblRole";
             lblRole.Size = new Size(100, 26);
             lblRole.TabIndex = 4;
@@ -212,25 +212,27 @@ namespace gsbMonolith.Forms
             txtPrenom.Name = "txtPrenom";
             txtPrenom.Size = new Size(184, 25);
             txtPrenom.TabIndex = 6;
+            txtPrenom.TextChanged += txtPrenom_TextChanged;
             // 
             // txtEmail
             // 
-            txtEmail.Location = new Point(480, 24);
+            txtEmail.Location = new Point(127, 273);
             txtEmail.Name = "txtEmail";
-            txtEmail.Size = new Size(200, 25);
+            txtEmail.Size = new Size(184, 25);
             txtEmail.TabIndex = 7;
+            txtEmail.TextChanged += txtEmail_TextChanged;
             // 
             // txtPassword
             // 
-            txtPassword.Location = new Point(480, 70);
+            txtPassword.Location = new Point(127, 319);
             txtPassword.Name = "txtPassword";
             txtPassword.PasswordChar = '*';
-            txtPassword.Size = new Size(200, 25);
+            txtPassword.Size = new Size(184, 25);
             txtPassword.TabIndex = 8;
             // 
             // chkRole
             // 
-            chkRole.Location = new Point(127, 273);
+            chkRole.Location = new Point(127, 365);
             chkRole.Name = "chkRole";
             chkRole.Size = new Size(37, 30);
             chkRole.TabIndex = 9;
@@ -239,7 +241,7 @@ namespace gsbMonolith.Forms
             // 
             btnSaveUser.BackColor = Color.CornflowerBlue;
             btnSaveUser.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
-            btnSaveUser.Location = new Point(21, 312);
+            btnSaveUser.Location = new Point(21, 406);
             btnSaveUser.Name = "btnSaveUser";
             btnSaveUser.Size = new Size(290, 40);
             btnSaveUser.TabIndex = 10;
