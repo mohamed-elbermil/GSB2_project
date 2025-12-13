@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Drawing;
 using System.Windows.Forms;
 
@@ -22,6 +22,13 @@ namespace gsbMonolith.Forms
         private Label labelGender;
         private Button BtnSave;
         private Button BtnDelete;
+        private ToolStrip toolStrip;
+        private ToolStripButton tsbNew;
+        private ToolStripButton tsbSave;
+        private ToolStripButton tsbDelete;
+        private ToolStripButton tsbRefresh;
+        private Panel mainPanel;
+        private Panel detailsPanel;
 
         protected override void Dispose(bool disposing)
         {
@@ -34,6 +41,11 @@ namespace gsbMonolith.Forms
 
         private void InitializeComponent()
         {
+            toolStrip = new ToolStrip();
+            tsbNew = new ToolStripButton();
+            tsbSave = new ToolStripButton();
+            tsbDelete = new ToolStripButton();
+            tsbRefresh = new ToolStripButton();
             Title_label = new Label();
             dgvPatients = new DataGridView();
             BtnRefresh = new Button();
@@ -49,9 +61,52 @@ namespace gsbMonolith.Forms
             labelAge = new Label();
             labelGender = new Label();
             BtnSave = new Button();
+            mainPanel = new Panel();
+            detailsPanel = new Panel();
             ((System.ComponentModel.ISupportInitialize)dgvPatients).BeginInit();
             groupBoxAdd.SuspendLayout();
+            toolStrip.SuspendLayout();
+            mainPanel.SuspendLayout();
+            detailsPanel.SuspendLayout();
             SuspendLayout();
+            // 
+            // toolStrip
+            // 
+            toolStrip.Items.AddRange(new ToolStripItem[] { tsbNew, tsbSave, tsbDelete, tsbRefresh });
+            toolStrip.Location = new Point(0, 0);
+            toolStrip.Name = "toolStrip";
+            toolStrip.Size = new Size(1200, 25);
+            toolStrip.TabIndex = 0;
+            // 
+            // tsbNew
+            // 
+            tsbNew.Name = "tsbNew";
+            tsbNew.Size = new Size(85, 22);
+            tsbNew.Text = "➕ Nouveau";
+            tsbNew.Click += BtnAdd_Click;
+            // 
+            // tsbSave
+            // 
+            tsbSave.Enabled = false;
+            tsbSave.Name = "tsbSave";
+            tsbSave.Size = new Size(98, 22);
+            tsbSave.Text = "💾 Enregistrer";
+            tsbSave.Click += BtnSave_Click;
+            // 
+            // tsbDelete
+            // 
+            tsbDelete.Enabled = false;
+            tsbDelete.Name = "tsbDelete";
+            tsbDelete.Size = new Size(95, 22);
+            tsbDelete.Text = "🗑 Supprimer";
+            tsbDelete.Click += BtnDelete_Click;
+            // 
+            // tsbRefresh
+            // 
+            tsbRefresh.Name = "tsbRefresh";
+            tsbRefresh.Size = new Size(89, 22);
+            tsbRefresh.Text = "🔄 Rafraîchir";
+            tsbRefresh.Click += BtnRefresh_Click;
             // 
             // Title_label
             // 
@@ -66,12 +121,12 @@ namespace gsbMonolith.Forms
             // dgvPatients
             // 
             dgvPatients.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
-            dgvPatients.Location = new Point(20, 79);
+            dgvPatients.Dock = DockStyle.Fill;
             dgvPatients.Name = "dgvPatients";
             dgvPatients.ReadOnly = true;
             dgvPatients.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgvPatients.Size = new Size(740, 283);
             dgvPatients.TabIndex = 4;
+            dgvPatients.SelectionChanged += DgvPatients_SelectionChanged;
             // 
             // BtnRefresh
             // 
@@ -100,6 +155,28 @@ namespace gsbMonolith.Forms
             BtnDelete.Text = "🗑️ Supprimer";
             BtnDelete.Click += BtnDelete_Click;
             // 
+            // mainPanel
+            // 
+            mainPanel.Controls.Add(dgvPatients);
+            mainPanel.Dock = DockStyle.Fill;
+            mainPanel.Location = new Point(0, 25);
+            mainPanel.Name = "mainPanel";
+            mainPanel.Padding = new Padding(10);
+            mainPanel.Size = new Size(820, 675);
+            mainPanel.TabIndex = 1;
+            // 
+            // detailsPanel
+            // 
+            detailsPanel.BackColor = Color.WhiteSmoke;
+            detailsPanel.Controls.Add(groupBoxAdd);
+            detailsPanel.Dock = DockStyle.Right;
+            detailsPanel.Enabled = false;
+            detailsPanel.Location = new Point(820, 25);
+            detailsPanel.Name = "detailsPanel";
+            detailsPanel.Padding = new Padding(10);
+            detailsPanel.Size = new Size(380, 675);
+            detailsPanel.TabIndex = 2;
+            // 
             // groupBoxAdd
             // 
             groupBoxAdd.Controls.Add(txtFirstname);
@@ -111,12 +188,14 @@ namespace gsbMonolith.Forms
             groupBoxAdd.Controls.Add(labelAge);
             groupBoxAdd.Controls.Add(labelGender);
             groupBoxAdd.Controls.Add(BtnSave);
-            groupBoxAdd.Location = new Point(20, 385);
+            groupBoxAdd.Dock = DockStyle.Fill;
+            groupBoxAdd.Location = new Point(10, 10);
             groupBoxAdd.Name = "groupBoxAdd";
-            groupBoxAdd.Size = new Size(740, 170);
+            groupBoxAdd.Padding = new Padding(10);
+            groupBoxAdd.Size = new Size(360, 655);
             groupBoxAdd.TabIndex = 0;
             groupBoxAdd.TabStop = false;
-            groupBoxAdd.Text = "Ajouter un patient";
+            groupBoxAdd.Text = "Détails du patient";
             groupBoxAdd.Visible = false;
             // 
             // txtFirstname
@@ -191,24 +270,26 @@ namespace gsbMonolith.Forms
             // 
             // PatientsForm
             // 
-            AutoScaleDimensions = new SizeF(7F, 17F);
-            AutoScaleMode = AutoScaleMode.Font;
-            BackColor = Color.WhiteSmoke;
-            ClientSize = new Size(800, 589);
-            Controls.Add(groupBoxAdd);
-            Controls.Add(BtnAdd);
-            Controls.Add(BtnRefresh);
-            Controls.Add(BtnDelete);
-            Controls.Add(dgvPatients);
-            Controls.Add(Title_label);
+            ClientSize = new Size(1200, 700);
+            Controls.Add(mainPanel);
+            Controls.Add(detailsPanel);
+            Controls.Add(toolStrip);
             Name = "PatientsForm";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "Gestion des patients";
+            toolStrip.ResumeLayout(false);
+            toolStrip.PerformLayout();
+            mainPanel.ResumeLayout(false);
+            detailsPanel.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)dgvPatients).EndInit();
             groupBoxAdd.ResumeLayout(false);
             groupBoxAdd.PerformLayout();
             ResumeLayout(false);
-            PerformLayout();
+            Title_label.Visible = false;
+            BtnAdd.Visible = false;
+            BtnRefresh.Visible = false;
+            BtnDelete.Visible = false;
         }
+
     }
 }

@@ -1,4 +1,4 @@
-﻿using System.Drawing;
+using System.Drawing;
 using System.Windows.Forms;
 
 namespace gsbMonolith.Forms
@@ -20,11 +20,7 @@ namespace gsbMonolith.Forms
 
         private void InitializeComponent()
         {
-            Title_label = new Label();
             dgvMedicines = new DataGridView();
-            BtnRefresh = new Button();
-            BtnAdd = new Button();
-            BtnDelete = new Button();
             groupBoxAdd = new GroupBox();
             txtDosage = new TextBox();
             txtName = new TextBox();
@@ -35,20 +31,57 @@ namespace gsbMonolith.Forms
             labelDescription = new Label();
             labelMolecule = new Label();
             BtnSave = new Button();
-            BtnEdit = new Button();
+            toolStrip = new ToolStrip();
+            tsbNew = new ToolStripButton();
+            tsbSave = new ToolStripButton();
+            tsbDelete = new ToolStripButton();
+            tsbRefresh = new ToolStripButton();
+            mainPanel = new Panel();
+            detailsPanel = new Panel();
             ((System.ComponentModel.ISupportInitialize)dgvMedicines).BeginInit();
             groupBoxAdd.SuspendLayout();
+            toolStrip.SuspendLayout();
+            mainPanel.SuspendLayout();
+            detailsPanel.SuspendLayout();
             SuspendLayout();
             // 
-            // Title_label
+            // toolStrip
             // 
-            Title_label.AutoSize = true;
-            Title_label.Font = new Font("Segoe UI", 14F, FontStyle.Bold);
-            Title_label.Location = new Point(20, 23);
-            Title_label.Name = "Title_label";
-            Title_label.Size = new Size(237, 25);
-            Title_label.TabIndex = 0;
-            Title_label.Text = "Gestion des médicaments";
+            toolStrip.Items.AddRange(new ToolStripItem[] { tsbNew, tsbSave, tsbDelete, tsbRefresh });
+            toolStrip.Location = new Point(0, 0);
+            toolStrip.Name = "toolStrip";
+            toolStrip.Size = new Size(1200, 25);
+            toolStrip.TabIndex = 0;
+            // 
+            // tsbNew
+            // 
+            tsbNew.Name = "tsbNew";
+            tsbNew.Size = new Size(85, 22);
+            tsbNew.Text = "➕ Nouveau";
+            tsbNew.Click += BtnAdd_Click;
+            // 
+            // tsbSave
+            // 
+            tsbSave.Enabled = false;
+            tsbSave.Name = "tsbSave";
+            tsbSave.Size = new Size(98, 22);
+            tsbSave.Text = "💾 Enregistrer";
+            tsbSave.Click += BtnSave_Click;
+            // 
+            // tsbDelete
+            // 
+            tsbDelete.Enabled = false;
+            tsbDelete.Name = "tsbDelete";
+            tsbDelete.Size = new Size(95, 22);
+            tsbDelete.Text = "🗑 Supprimer";
+            tsbDelete.Click += BtnDelete_Click;
+            // 
+            // tsbRefresh
+            // 
+            tsbRefresh.Name = "tsbRefresh";
+            tsbRefresh.Size = new Size(89, 22);
+            tsbRefresh.Text = "🔄 Rafraîchir";
+            tsbRefresh.Click += BtnRefresh_Click;
             // 
             // dgvMedicines
             // 
@@ -56,49 +89,45 @@ namespace gsbMonolith.Forms
             dgvMedicines.AllowUserToDeleteRows = false;
             dgvMedicines.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvMedicines.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvMedicines.Location = new Point(20, 79);
+            dgvMedicines.Dock = DockStyle.Fill;
             dgvMedicines.Name = "dgvMedicines";
             dgvMedicines.ReadOnly = true;
             dgvMedicines.RowTemplate.Height = 25;
-            dgvMedicines.Size = new Size(760, 222);
             dgvMedicines.TabIndex = 1;
+            dgvMedicines.SelectionChanged += DgvMedicines_SelectionChanged;
             // 
-            // BtnRefresh
+            // mainPanel
             // 
-            BtnRefresh.Font = new Font("Segoe UI", 10F);
-            BtnRefresh.Location = new Point(670, 28);
-            BtnRefresh.Name = "BtnRefresh";
-            BtnRefresh.Size = new Size(110, 34);
-            BtnRefresh.TabIndex = 2;
-            BtnRefresh.Text = "🔄 Rafraîchir";
-            BtnRefresh.UseVisualStyleBackColor = true;
-            BtnRefresh.Click += BtnRefresh_Click;
+            mainPanel.Controls.Add(dgvMedicines);
+            mainPanel.Dock = DockStyle.Fill;
+            mainPanel.Location = new Point(0, 25);
+            mainPanel.Name = "mainPanel";
+            mainPanel.Padding = new Padding(10);
+            mainPanel.Size = new Size(820, 675);
+            mainPanel.TabIndex = 1;
             // 
-            // BtnAdd
+            // detailsPanel
             // 
-            BtnAdd.BackColor = Color.SeaGreen;
-            BtnAdd.Font = new Font("Segoe UI", 10F);
-            BtnAdd.ForeColor = SystemColors.Control;
-            BtnAdd.Location = new Point(540, 28);
-            BtnAdd.Name = "BtnAdd";
-            BtnAdd.Size = new Size(110, 34);
-            BtnAdd.TabIndex = 3;
-            BtnAdd.Text = "➕ Ajouter";
-            BtnAdd.UseVisualStyleBackColor = false;
-            BtnAdd.Click += BtnAdd_Click;
+            detailsPanel.BackColor = Color.WhiteSmoke;
+            detailsPanel.Controls.Add(groupBoxAdd);
+            detailsPanel.Dock = DockStyle.Right;
+            detailsPanel.Enabled = false;
+            detailsPanel.Location = new Point(820, 25);
+            detailsPanel.Name = "detailsPanel";
+            detailsPanel.Padding = new Padding(10);
+            detailsPanel.Size = new Size(380, 675);
+            detailsPanel.TabIndex = 2;
             // 
-            // BtnDelete
+            // groupBoxAdd
             // 
-            BtnDelete.BackColor = Color.IndianRed;
-            BtnDelete.Font = new Font("Segoe UI", 10F);
-            BtnDelete.ForeColor = SystemColors.Control;
-            BtnDelete.Location = new Point(410, 28);
-            BtnDelete.Name = "BtnDelete";
-            BtnDelete.Size = new Size(110, 34);
-            BtnDelete.TabIndex = 4;
-            BtnDelete.Text = "🗑️ Supprimer";
-            BtnDelete.UseVisualStyleBackColor = false;
-            BtnDelete.Click += BtnDelete_Click;
+            groupBoxAdd.Dock = DockStyle.Fill;
+            groupBoxAdd.Location = new Point(10, 10);
+            groupBoxAdd.Name = "groupBoxAdd";
+            groupBoxAdd.Padding = new Padding(10);
+            groupBoxAdd.Size = new Size(360, 655);
+            groupBoxAdd.TabIndex = 5;
+            groupBoxAdd.TabStop = false;
+            groupBoxAdd.Text = "Détails du médicament";
             // 
             // groupBoxAdd
             // 
@@ -111,12 +140,6 @@ namespace gsbMonolith.Forms
             groupBoxAdd.Controls.Add(labelDescription);
             groupBoxAdd.Controls.Add(labelMolecule);
             groupBoxAdd.Controls.Add(BtnSave);
-            groupBoxAdd.Location = new Point(20, 321);
-            groupBoxAdd.Name = "groupBoxAdd";
-            groupBoxAdd.Size = new Size(760, 268);
-            groupBoxAdd.TabIndex = 5;
-            groupBoxAdd.TabStop = false;
-            groupBoxAdd.Text = "Ajouter un médicament";
             groupBoxAdd.Visible = false;
             // 
             // txtDosage
@@ -198,50 +221,37 @@ namespace gsbMonolith.Forms
             BtnSave.UseVisualStyleBackColor = true;
             BtnSave.Click += BtnSave_Click;
             // 
-            // BtnEdit
-            // 
-            BtnEdit.BackColor = Color.DarkSalmon;
-            BtnEdit.Font = new Font("Segoe UI", 10F);
-            BtnEdit.ForeColor = SystemColors.ActiveCaptionText;
-            BtnEdit.Location = new Point(280, 28);
-            BtnEdit.Name = "BtnEdit";
-            BtnEdit.Size = new Size(110, 34);
-            BtnEdit.TabIndex = 5;
-            BtnEdit.Text = "✏️ Modifier";
-            BtnEdit.UseVisualStyleBackColor = false;
-            BtnEdit.Click += BtnEdit_Click;
+            
             // 
             // MedicinesForm
             // 
-            AutoScaleDimensions = new SizeF(7F, 17F);
-            AutoScaleMode = AutoScaleMode.Font;
-            BackColor = Color.WhiteSmoke;
-            ClientSize = new Size(800, 623);
-            Controls.Add(groupBoxAdd);
-            Controls.Add(BtnDelete);
-            Controls.Add(BtnAdd);
-            Controls.Add(BtnEdit);
-            Controls.Add(BtnRefresh);
-            Controls.Add(dgvMedicines);
-            Controls.Add(Title_label);
+            ClientSize = new Size(1200, 700);
+            Controls.Add(mainPanel);
+            Controls.Add(detailsPanel);
+            Controls.Add(toolStrip);
             Name = "MedicinesForm";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "Gestion des médicaments";
+            toolStrip.ResumeLayout(false);
+            toolStrip.PerformLayout();
+            mainPanel.ResumeLayout(false);
+            detailsPanel.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)dgvMedicines).EndInit();
             groupBoxAdd.ResumeLayout(false);
             groupBoxAdd.PerformLayout();
             ResumeLayout(false);
-            PerformLayout();
         }
 
         #endregion
 
-        private Label Title_label;
+        private ToolStrip toolStrip;
+        private ToolStripButton tsbNew;
+        private ToolStripButton tsbSave;
+        private ToolStripButton tsbDelete;
+        private ToolStripButton tsbRefresh;
+        private Panel mainPanel;
         private DataGridView dgvMedicines;
-        private Button BtnRefresh;
-        private Button BtnAdd;
-        private Button BtnEdit;
-        private Button BtnDelete;
+        private Panel detailsPanel;
         private GroupBox groupBoxAdd;
         private TextBox txtDosage;
         private TextBox txtName;

@@ -1,5 +1,6 @@
-﻿using gsbMonolith.DAO;
+using gsbMonolith.DAO;
 using gsbMonolith.Models;
+using System.Linq;
 
 namespace gsbMonolith.Forms
 {
@@ -7,7 +8,7 @@ namespace gsbMonolith.Forms
     /// Form used to display, add, refresh, and delete patients.
     /// Loads all patients from the database and associates new ones to the connected user.
     /// </summary>
-    public partial class PatientsForm : Form
+    public partial class PatientsForm : BaseForm
     {
         private readonly PatientDAO patientDAO = new PatientDAO();
         private readonly User currentUser;
@@ -20,6 +21,8 @@ namespace gsbMonolith.Forms
         {
             InitializeComponent();
             currentUser = user;
+            ApplyTheme();
+            ConfigureGrid(dgvPatients);
             LoadPatients();
             dgvPatients.Anchor = AnchorStyles.Left | AnchorStyles.Right;
         }
@@ -64,7 +67,8 @@ namespace gsbMonolith.Forms
         /// </summary>
         private void BtnAdd_Click(object sender, EventArgs e)
         {
-            groupBoxAdd.Visible = !groupBoxAdd.Visible;
+            groupBoxAdd.Visible = true;
+            UpdateButtonStates();
         }
 
         /// <summary>
@@ -91,6 +95,7 @@ namespace gsbMonolith.Forms
                     MessageBox.Show("✅ Patient ajouté avec succès !");
                     LoadPatients();
                     groupBoxAdd.Visible = false;
+                    UpdateButtonStates();
                     ClearFields();
                 }
                 else
@@ -125,11 +130,30 @@ namespace gsbMonolith.Forms
                 {
                     MessageBox.Show("🗑️ Patient supprimé avec succès !");
                     LoadPatients();
+                    UpdateButtonStates();
                 }
                 else
                 {
                     MessageBox.Show("Erreur lors de la suppression.");
                 }
+            }
+        }
+
+        private void DgvPatients_SelectionChanged(object sender, EventArgs e)
+        {
+            UpdateButtonStates();
+        }
+
+        private void UpdateButtonStates()
+        {
+            bool hasSelection = dgvPatients.SelectedRows.Count > 0;
+            var ts = Controls.OfType<ToolStrip>().FirstOrDefault();
+            if (ts != null)
+            {
+                var del = ts.Items.OfType<ToolStripButton>().FirstOrDefault(i => i.Name == "tsbDelete");
+                var save = ts.Items.OfType<ToolStripButton>().FirstOrDefault(i => i.Name == "tsbSave");
+                if (del != null) del.Enabled = hasSelection;
+                if (save != null) save.Enabled = groupBoxAdd.Visible;
             }
         }
 

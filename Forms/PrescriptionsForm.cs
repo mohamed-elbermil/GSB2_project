@@ -14,7 +14,7 @@ namespace gsbMonolith.Forms
     /// Form used to display, create, edit, delete, and export prescriptions.
     /// Professional interface with ToolStrip, central list, and side details panel.
     /// </summary>
-    public partial class PrescriptionsForm : Form
+    public partial class PrescriptionsForm : BaseForm
     {
         private readonly PrescriptionDAO prescriptionDAO = new PrescriptionDAO();
         private readonly PatientDAO patientDAO = new PatientDAO();
@@ -46,6 +46,11 @@ namespace gsbMonolith.Forms
         {
             InitializeComponent();
             currentUser = user;
+            ApplyTheme();
+            ConfigureToolStrip(toolStrip);
+            ConfigureGrid(dgvPrescriptions);
+            ConfigureRightPanel(detailsPanel);
+            BindShortcuts(() => BtnSave_Click(null, null), () => BtnDelete_Click(null, null));
             LoadPatients();
             LoadAllMedicines();
             LoadPrescriptions();

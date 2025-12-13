@@ -1,4 +1,4 @@
-﻿using gsbMonolith.DAO;
+using gsbMonolith.DAO;
 using gsbMonolith.Models;
 
 namespace gsbMonolith.Forms
@@ -7,7 +7,7 @@ namespace gsbMonolith.Forms
     /// Represents the window used to display, add, refresh, and delete medicines.
     /// Loads medicines from the database and allows the connected user to manage them.
     /// </summary>
-    public partial class MedicinesForm : Form
+    public partial class MedicinesForm : BaseForm
     {
         private readonly MedicineDAO medicineDAO = new MedicineDAO();
         private readonly User currentUser;
@@ -24,9 +24,13 @@ namespace gsbMonolith.Forms
         {
             InitializeComponent();
             currentUser = user;
+            ApplyTheme();
+            ConfigureToolStrip(toolStrip);
+            ConfigureGrid(dgvMedicines);
+            ConfigureRightPanel(detailsPanel);
+            BindShortcuts(() => BtnSave_Click(null, null), () => BtnDelete_Click(null, null));
             LoadMedicines();
-
-            dgvMedicines.Anchor = AnchorStyles.Left | AnchorStyles.Right;
+            UpdateButtonStates();
         }
 
         /// <summary>
@@ -75,8 +79,10 @@ namespace gsbMonolith.Forms
             isEditMode = false;
             groupBoxAdd.Text = "Ajouter un médicament";
             BtnSave.Text = "💾 Enregistrer";
-            groupBoxAdd.Visible = !groupBoxAdd.Visible;
+            detailsPanel.Enabled = true;
+            groupBoxAdd.Visible = true;
             ClearFields();
+            UpdateButtonStates();
         }
 
         /// <summary>
@@ -125,7 +131,9 @@ namespace gsbMonolith.Forms
                 {
                     LoadMedicines();
                     groupBoxAdd.Visible = false;
+                    detailsPanel.Enabled = false;
                     ClearFields();
+                    UpdateButtonStates();
                 }
             }
             catch (Exception ex)
@@ -156,6 +164,7 @@ namespace gsbMonolith.Forms
                 {
                     MessageBox.Show("🗑️ Médicament supprimé avec succès !");
                     LoadMedicines();
+                    UpdateButtonStates();
                 }
                 else
                 {
@@ -194,6 +203,8 @@ namespace gsbMonolith.Forms
             groupBoxAdd.Text = "Modifier un médicament";
             BtnSave.Text = "💾 Mettre à jour";
             groupBoxAdd.Visible = true;
+            detailsPanel.Enabled = true;
+            UpdateButtonStates();
 
             // Remplir les champs
             txtDosage.Text = med.Dosage;
@@ -212,6 +223,18 @@ namespace gsbMonolith.Forms
             txtName.Clear();
             txtDescription.Clear();
             txtMolecule.Clear();
+        }
+
+        private void DgvMedicines_SelectionChanged(object sender, EventArgs e)
+        {
+            UpdateButtonStates();
+        }
+
+        private void UpdateButtonStates()
+        {
+            bool hasSelection = dgvMedicines.SelectedRows.Count > 0;
+            tsbDelete.Enabled = hasSelection;
+            tsbSave.Enabled = groupBoxAdd.Visible && detailsPanel.Enabled;
         }
     }
 }
